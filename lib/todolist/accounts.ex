@@ -22,7 +22,7 @@ defmodule Todolist.Accounts do
   end
 
   def authenticate_user(email, password) do
-    case get_user_by_email(email) do
+  case get_user_by_email(email) do
     nil ->
       {:error, :invalid_credentials}
 

@@ -1,0 +1,99 @@
+
+<div class="min-h-screen flex items-center justify-center bg-slate-950 px-4 py-12">
+
+  <div class="w-full max-w-md">
+
+    <!-- Brand -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-violet-600 text-white text-2xl font-bold shadow-lg shadow-violet-900/40 mb-4">
+        T
+      </div>
+
+      <h1 class="text-3xl font-bold text-white tracking-tight">
+        TodoList
+      </h1>
+
+      <p class="text-slate-400 mt-2">
+        Organize your day. Get things done.
+      </p>
+    </div>
+
+    <!-- Login card -->
+    <div class="bg-white rounded-2xl shadow-2xl p-8">
+
+      <div class="mb-7">
+        <h2 class="text-2xl font-bold text-slate-900">
+          Welcome back
+        </h2>
+
+        <p class="text-slate-500 text-sm mt-2">
+          Sign in to continue managing your tasks.
+        </p>
+      </div>
+
+      <form action="/login" method="post" class="space-y-5">
+
+        <input
+          type="hidden"
+          name="_csrf_token"
+          value={Plug.CSRFProtection.get_csrf_token()}
+        />
+
+        <!-- Email -->
+        <div>
+          <label for="email" class="block text-sm font-semibold text-slate-700 mb-2">
+            Email address
+          </label>
+
+          <input
+            type="email"
+            name="email"
+            id="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 placeholder-slate-400 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-200"
+          />
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label for="password" class="block text-sm font-semibold text-slate-700 mb-2">
+            Password
+          </label>
+
+          <input
+            type="password"
+            name="password"
+            id="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 placeholder-slate-400 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-200"
+          />
+        </div>
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="w-full rounded-xl bg-violet-600 px-4 py-3 font-semibold text-white shadow-lg shadow-violet-200 transition hover:bg-violet-700 active:scale-[0.99]"
+        >
+          Sign in
+        </button>
+
+      </form>
+
+      <div class="mt-7 border-t border-slate-100 pt-5 text-center">
+        <p class="text-xs text-slate-400">
+          Your personal space to plan, focus and achieve.
+        </p>
+      </div>
+
+    </div>
+
+    <p class="text-center text-sm text-slate-500 mt-7">
+      TodoList &copy; 2026. Built to keep you productive.
+    </p>
+
+  </div>
+</div>

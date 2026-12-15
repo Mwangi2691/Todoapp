@@ -9,24 +9,42 @@ defmodule Todolist.Accounts.User do
     field :username, :string
     field :email, :string
     field :password, :string, virtual: true
+    field :password_confirmation, :string, virtual: true
     field :password_hash, :string
 
     timestamps()
   end
 
-  def registration_changeset(user, attrs) do
-    user
-    |> cast(attrs, [:first_name, :last_name, :username, :email, :password])
-    |> validate_required([:username, :email, :password])
-    |> validate_format(:email, ~r/^[^\s]+@[^\s]+$/)
-    |> validate_length(:password, min: 8)
-    |> hash_password()
-  end
+ def registration_changeset(user, attrs) do
+  user
+  |> cast(attrs, [
+    :first_name,
+    :last_name,
+    :username,
+    :email,
+    :password,
+    :password_confirmation
+  ])
+  |> validate_required([
+    :first_name,
+    :last_name,
+    :username,
+    :email,
+    :password,
+    :password_confirmation
+  ])
+  |> validate_format(:email, ~r/^[^\s]+@[^\s]+$/)
+  |> validate_length(:password, min: 8)
+  |> validate_confirmation(:password, required: true)
+  |> unique_constraint(:email)
+  |> unique_constraint(:username)
+  |> hash_password()
+end
 
    def profile_changeset(user, attrs) do
     user
     |> cast(attrs, [:first_name, :last_name, :username, :email])
-    |> validate_required([:username, :email])
+    |> validate_required([:first_name,:last_name, :username, :email])
     |> validate_format(:email, ~r/^[^\s]+@[^\s]+$/)
     |> unique_constraint(:email)
     |> unique_constraint(:username)
