@@ -14,13 +14,22 @@ defmodule Todolist.Accounts.User do
     timestamps()
   end
 
-  def changeset(user, attrs) do
+  def registration_changeset(user, attrs) do
     user
     |> cast(attrs, [:first_name, :last_name, :username, :email, :password])
     |> validate_required([:username, :email, :password])
     |> validate_format(:email, ~r/^[^\s]+@[^\s]+$/)
     |> validate_length(:password, min: 8)
     |> hash_password()
+  end
+
+   def profile_changeset(user, attrs) do
+    user
+    |> cast(attrs, [:first_name, :last_name, :username, :email])
+    |> validate_required([:username, :email])
+    |> validate_format(:email, ~r/^[^\s]+@[^\s]+$/)
+    |> unique_constraint(:email)
+    |> unique_constraint(:username)
   end
 
   defp hash_password(changeset) do
