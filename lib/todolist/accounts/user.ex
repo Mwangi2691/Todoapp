@@ -1,0 +1,37 @@
+
+defmodule Todolist.Accounts.User do
+  use Ecto.Schema
+  import Ecto.Changeset
+
+  schema "users" do
+    field :first_name, :string
+    field :last_name, :string
+    field :username, :string
+    field :email, :string
+    field :password, :string, virtual: true
+    field :password_hash, :string
+
+    timestamps()
+  end
+
+  def changeset(user, attrs) do
+    user
+    |> cast(attrs, [:first_name, :last_name, :username, :email, :password])
+    |> validate_required([:username, :email, :password])
+    |> validate_format(:email, ~r/^[^\s]+@[^\s]+$/)
+    |> validate_length(:password, min: 8)
+    |> hash_password()
+  end
+
+  defp hash_password(changeset) do
+    case get_change(changeset, :password) do
+      nil ->
+        changeset
+
+      password ->
+        changeset
+        |> put_change(:password_hash, Bcrypt.hash_pwd_salt(password))
+        |> delete_change(:password)
+    end
+  end
+end
